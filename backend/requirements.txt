@@ -32,7 +32,7 @@ chromadb-client==1.5.9
 yt-dlp==2026.8.19
 
 # ---- OCR ----
-pillow==12.3.0
+pillow==13.0.0
 PyMuPDF==1.28.2
 pytesseract==0.3.13
 

@@ -25,3 +25,6 @@ htmlcov/
 .coverage
 risk-report.json
 e2e-screenshots/
+
+# Assistant instructions for local development (not part of the published project)
+CLAUDE.md

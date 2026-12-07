@@ -95,7 +95,8 @@ jobs:
           BOOTSTRAP_ADMIN_EMAIL: admin@example.com
           BOOTSTRAP_ADMIN_PASSWORD: ChangeMe123
         run: |
-          printf 'LLM_ENABLED=false\nBOOTSTRAP_ADMIN_EMAIL=admin@example.com\nBOOTSTRAP_ADMIN_PASSWORD=ChangeMe123\n' > .env
+          # the browser test logs in as the demo responder, so CI creates that account too
+          printf 'LLM_ENABLED=false\nBOOTSTRAP_ADMIN_EMAIL=admin@example.com\nBOOTSTRAP_ADMIN_PASSWORD=ChangeMe123\nBOOTSTRAP_RESPONDER_EMAIL=responder@example.com\nBOOTSTRAP_RESPONDER_PASSWORD=ChangeMe123\n' > .env
           docker compose up -d postgres redis chromadb mailpit
           docker compose up -d --no-deps --no-build backend worker frontend
           for i in $(seq 1 60); do
