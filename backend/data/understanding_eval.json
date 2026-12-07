@@ -1,0 +1,452 @@
+{
+ "_meta": {
+  "purpose": "Evaluation sentences for the understanding step (scripts/eval_understanding.py). Not used as examples: keep them different from backend/data/understanding.json. intent 'unknown' for a forwarded message = it goes to the scam checker. topic / scam_type null = not checked.",
+  "status": "synthetic"
+ },
+ "rows": [
+  {
+   "text": "mere khate se 15 hazar nikal gaye bina OTP ke",
+   "intent": "report_loss",
+   "topic": null,
+   "scam_type": null
+  },
+  {
+   "text": "bete ke account se paise kat gaye kal raat",
+   "intent": "report_loss",
+   "topic": null,
+   "scam_type": null
+  },
+  {
+   "text": "job dene ke naam par registration fee 2500 le li",
+   "intent": "report_loss",
+   "topic": null,
+   "scam_type": "job_task"
+  },
+  {
+   "text": "telegram pe task karwake 30000 le liye",
+   "intent": "report_loss",
+   "topic": null,
+   "scam_type": "job_task"
+  },
+  {
+   "text": "YouTube video like karne ke kaam me 8000 doob gaye",
+   "intent": "report_loss",
+   "topic": null,
+   "scam_type": "job_task"
+  },
+  {
+   "text": "trading group me 1 lakh lagaye, ab withdraw nahi ho raha, paise doob gaye",
+   "intent": "report_loss",
+   "topic": null,
+   "scam_type": "investment"
+  },
+  {
+   "text": "crypto me double karne ke chakkar me 40000 gaye",
+   "intent": "report_loss",
+   "topic": null,
+   "scam_type": "investment"
+  },
+  {
+   "text": "scan karte hi 5000 kat gaye QR wale ne",
+   "intent": "report_loss",
+   "topic": null,
+   "scam_type": "upi_collect"
+  },
+  {
+   "text": "payment request accept ki aur 2000 chale gaye",
+   "intent": "report_loss",
+   "topic": null,
+   "scam_type": "upi_collect"
+  },
+  {
+   "text": "olx pe sofa bechna tha, army wale ne mere 12000 le liye",
+   "intent": "report_loss",
+   "topic": null,
+   "scam_type": "shopping_seller"
+  },
+  {
+   "text": "customer care ko call kiya refund ke liye aur 9000 kat gaye",
+   "intent": "report_loss",
+   "topic": null,
+   "scam_type": "customer_care"
+  },
+  {
+   "text": "chacha bankar kisi ne 20000 mangwa liye, maine bhej diye, fraud tha",
+   "intent": "report_loss",
+   "topic": null,
+   "scam_type": "relative_impersonation"
+  },
+  {
+   "text": "lottery ka tax bharne ke naam pe 6000 le liye",
+   "intent": "report_loss",
+   "topic": null,
+   "scam_type": "lottery_prize"
+  },
+  {
+   "text": "police bankar video call pe dhamka ke 2 lakh le liye",
+   "intent": "report_loss",
+   "topic": null,
+   "scam_type": "digital_arrest"
+  },
+  {
+   "text": "KYC link pe details daali aur 10000 kat gaye",
+   "intent": "report_loss",
+   "topic": null,
+   "scam_type": "fake_kyc"
+  },
+  {
+   "text": "bijli ka bill bharne ke link se paise kat gaye",
+   "intent": "report_loss",
+   "topic": null,
+   "scam_type": "fake_kyc"
+  },
+  {
+   "text": "मेरे बैंक खाते से 25000 रुपये निकल गए",
+   "intent": "report_loss",
+   "topic": null,
+   "scam_type": null
+  },
+  {
+   "text": "नौकरी के नाम पर मुझसे 3000 ले लिए",
+   "intent": "report_loss",
+   "topic": null,
+   "scam_type": "job_task"
+  },
+  {
+   "text": "ऑनलाइन निवेश में मेरे 50000 डूब गए",
+   "intent": "report_loss",
+   "topic": null,
+   "scam_type": "investment"
+  },
+  {
+   "text": "क्यूआर कोड स्कैन किया और पैसे कट गए",
+   "intent": "report_loss",
+   "topic": null,
+   "scam_type": "upi_collect"
+  },
+  {
+   "text": "I lost 12000 to a fake seller on OLX",
+   "intent": "report_loss",
+   "topic": null,
+   "scam_type": "shopping_seller"
+  },
+  {
+   "text": "money got debited after I scanned a QR code",
+   "intent": "report_loss",
+   "topic": null,
+   "scam_type": "upi_collect"
+  },
+  {
+   "text": "I paid 5000 as fees for a work from home job and they vanished",
+   "intent": "report_loss",
+   "topic": null,
+   "scam_type": "job_task"
+  },
+  {
+   "text": "my father lost 80000 rupees to a fake investment app",
+   "intent": "report_loss",
+   "topic": null,
+   "scam_type": "investment"
+  },
+  {
+   "text": "someone pretending to be my nephew took 15000 from me",
+   "intent": "report_loss",
+   "topic": null,
+   "scam_type": "relative_impersonation"
+  },
+  {
+   "text": "I was scammed of 3000 rupees by a fake customer care number",
+   "intent": "report_loss",
+   "topic": null,
+   "scam_type": "customer_care"
+  },
+  {
+   "text": "galti se OTP bata diya bank wale ko",
+   "intent": "at_risk",
+   "topic": "shared_otp",
+   "scam_type": null
+  },
+  {
+   "text": "maine call pe apna ATM PIN bata diya",
+   "intent": "at_risk",
+   "topic": "shared_otp",
+   "scam_type": null
+  },
+  {
+   "text": "मैंने कॉल पर ओटीपी बता दिया",
+   "intent": "at_risk",
+   "topic": "shared_otp",
+   "scam_type": null
+  },
+  {
+   "text": "I told the caller my CVV",
+   "intent": "at_risk",
+   "topic": "shared_otp",
+   "scam_type": null
+  },
+  {
+   "text": "SMS wale link ko khol diya",
+   "intent": "at_risk",
+   "topic": "risk_link",
+   "scam_type": null
+  },
+  {
+   "text": "maine website pe bank login daal diya",
+   "intent": "at_risk",
+   "topic": null,
+   "scam_type": null
+  },
+  {
+   "text": "लिंक दबा दिया गलती से",
+   "intent": "at_risk",
+   "topic": "risk_link",
+   "scam_type": null
+  },
+  {
+   "text": "I opened the link from the KYC message",
+   "intent": "at_risk",
+   "topic": "risk_link",
+   "scam_type": null
+  },
+  {
+   "text": "unhone screen share karwaya tha",
+   "intent": "at_risk",
+   "topic": "risk_remote",
+   "scam_type": null
+  },
+  {
+   "text": "teamviewer daalne ko bola aur maine daal diya",
+   "intent": "at_risk",
+   "topic": "risk_remote",
+   "scam_type": null
+  },
+  {
+   "text": "I installed an apk file they sent",
+   "intent": "at_risk",
+   "topic": "risk_remote",
+   "scam_type": null
+  },
+  {
+   "text": "mera whatsapp hack ho gaya hai",
+   "intent": "at_risk",
+   "topic": "risk_hacked",
+   "scam_type": null
+  },
+  {
+   "text": "mera instagram hack hua aur mere naam se paise maang rahe",
+   "intent": "at_risk",
+   "topic": "risk_hacked",
+   "scam_type": null
+  },
+  {
+   "text": "my email account was hacked",
+   "intent": "at_risk",
+   "topic": "risk_hacked",
+   "scam_type": null
+  },
+  {
+   "text": "मेरा व्हाट्सऐप हैक हो गया",
+   "intent": "at_risk",
+   "topic": "risk_hacked",
+   "scam_type": null
+  },
+  {
+   "text": "customs wale bolkar call aaya, parcel me drugs hai bol rahe",
+   "intent": "at_risk",
+   "topic": "risk_contact",
+   "scam_type": null
+  },
+  {
+   "text": "CBI officer bol raha tha video call pe raho",
+   "intent": "at_risk",
+   "topic": null,
+   "scam_type": null
+  },
+  {
+   "text": "electricity wale bankar call aaya bill bharo warna light kat jayegi",
+   "intent": "at_risk",
+   "topic": "risk_contact",
+   "scam_type": null
+  },
+  {
+   "text": "पुलिस बनकर किसी ने फोन पर धमकाया",
+   "intent": "at_risk",
+   "topic": "risk_contact",
+   "scam_type": null
+  },
+  {
+   "text": "I got a call from someone claiming to be from RBI",
+   "intent": "at_risk",
+   "topic": "risk_contact",
+   "scam_type": null
+  },
+  {
+   "text": "I think someone is trying to scam me",
+   "intent": "at_risk",
+   "topic": "risk_contact",
+   "scam_type": null
+  },
+  {
+   "text": "ye SMS fraud hai kya",
+   "intent": "check_message",
+   "topic": null,
+   "scam_type": null
+  },
+  {
+   "text": "ek link aaya hai check karo",
+   "intent": "check_message",
+   "topic": null,
+   "scam_type": null
+  },
+  {
+   "text": "mujhe lottery ka message aaya hai, sach hai kya",
+   "intent": "check_message",
+   "topic": null,
+   "scam_type": null
+  },
+  {
+   "text": "यह मैसेज असली है या नकली",
+   "intent": "check_message",
+   "topic": null,
+   "scam_type": null
+  },
+  {
+   "text": "is this number safe 9876543210",
+   "intent": "check_message",
+   "topic": null,
+   "scam_type": null
+  },
+  {
+   "text": "I received a message about a parcel, is it real",
+   "intent": "check_message",
+   "topic": null,
+   "scam_type": null
+  },
+  {
+   "text": "can you check if this website is fake",
+   "intent": "check_message",
+   "topic": null,
+   "scam_type": null
+  },
+  {
+   "text": "mera case kahan tak pahuncha",
+   "intent": "status",
+   "topic": null,
+   "scam_type": null
+  },
+  {
+   "text": "complaint ka status kya hai",
+   "intent": "status",
+   "topic": null,
+   "scam_type": null
+  },
+  {
+   "text": "मेरी शिकायत का क्या हुआ",
+   "intent": "status",
+   "topic": null,
+   "scam_type": null
+  },
+  {
+   "text": "any update on case 4821",
+   "intent": "status",
+   "topic": null,
+   "scam_type": null
+  },
+  {
+   "text": "what happened to my complaint",
+   "intent": "status",
+   "topic": null,
+   "scam_type": null
+  },
+  {
+   "text": "kisi officer se baat karwao",
+   "intent": "human",
+   "topic": null,
+   "scam_type": null
+  },
+  {
+   "text": "insaan se baat karni hai",
+   "intent": "human",
+   "topic": null,
+   "scam_type": null
+  },
+  {
+   "text": "किसी अधिकारी से बात करनी है",
+   "intent": "human",
+   "topic": null,
+   "scam_type": null
+  },
+  {
+   "text": "let me speak to a human",
+   "intent": "human",
+   "topic": null,
+   "scam_type": null
+  },
+  {
+   "text": "namaste ji",
+   "intent": "greet",
+   "topic": null,
+   "scam_type": null
+  },
+  {
+   "text": "hello",
+   "intent": "greet",
+   "topic": null,
+   "scam_type": null
+  },
+  {
+   "text": "नमस्ते",
+   "intent": "greet",
+   "topic": null,
+   "scam_type": null
+  },
+  {
+   "text": "bas itna hi, shukriya",
+   "intent": "bye",
+   "topic": null,
+   "scam_type": null
+  },
+  {
+   "text": "thank you so much",
+   "intent": "bye",
+   "topic": null,
+   "scam_type": null
+  },
+  {
+   "text": "धन्यवाद",
+   "intent": "bye",
+   "topic": null,
+   "scam_type": null
+  },
+  {
+   "text": "aap kya kya kar sakte ho",
+   "intent": "help",
+   "topic": null,
+   "scam_type": null
+  },
+  {
+   "text": "what can you help me with",
+   "intent": "help",
+   "topic": null,
+   "scam_type": null
+  },
+  {
+   "text": "Dear customer your account will be blocked today, update KYC at sbi-kyc.xyz",
+   "intent": "unknown",
+   "topic": null,
+   "scam_type": null
+  },
+  {
+   "text": "You are under digital arrest. Do not disconnect the video call.",
+   "intent": "unknown",
+   "topic": null,
+   "scam_type": null
+  },
+  {
+   "text": "Congratulations! You won Rs 25 lakh in KBC lottery. Call 9876543210",
+   "intent": "unknown",
+   "topic": null,
+   "scam_type": null
+  }
+ ]
+}

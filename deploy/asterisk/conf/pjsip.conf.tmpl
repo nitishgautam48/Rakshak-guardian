@@ -1,0 +1,98 @@
+; Rakshak Guardian SIP endpoints (rendered by docker-entrypoint.sh; passwords come from .env).
+; 1001, 1002: demo callers (Linphone on a laptop or phone); 1003: the browser phone on /phone (WebRTC);
+; 2001: the responder's softphone (press 0 on a call). Decision D2: use SIP over TCP from Linphone.
+
+[global]
+type=global
+user_agent=Rakshak Guardian
+
+; Only the container itself is "local". Phones on the Wi-Fi (192.168.x) and Docker's own network (172.16-31.x, where
+; Docker Desktop's port forwarding makes calls appear to come from) must be told to send their audio to the laptop's
+; Wi-Fi address (ASTERISK_EXTERNAL_IP); listed as local they were given the container's address and their voice never
+; arrived (the caller heard the system, the system heard nothing).
+[transport-udp]
+type=transport
+protocol=udp
+bind=0.0.0.0:5060
+external_media_address=${ASTERISK_EXTERNAL_IP}
+external_signaling_address=${ASTERISK_EXTERNAL_IP}
+local_net=127.0.0.1/32
+
+[transport-tcp]
+type=transport
+protocol=tcp
+bind=0.0.0.0:5060
+external_media_address=${ASTERISK_EXTERNAL_IP}
+external_signaling_address=${ASTERISK_EXTERNAL_IP}
+local_net=127.0.0.1/32
+
+[transport-wss]
+type=transport
+protocol=wss
+bind=0.0.0.0
+
+[endpoint-common](!)
+type=endpoint
+context=rakshak
+disallow=all
+allow=ulaw,alaw
+direct_media=no
+; Phones send their audio to this address (the laptop's Wi-Fi IP, ASTERISK_EXTERNAL_IP). Set on the endpoint
+; because under Docker Desktop Asterisk still put its container address (172.x) in the SDP despite
+; external_media_address, so no audio or key press from the phone ever arrived.
+media_address=${ASTERISK_EXTERNAL_IP}
+rtp_symmetric=yes
+force_rport=yes
+rewrite_contact=yes
+; keypad: RFC 4733 key events when the phone offers them, else the tones in the audio (SIP INFO is accepted too)
+dtmf_mode=auto
+language=en
+
+[auth-common](!)
+type=auth
+auth_type=userpass
+
+[aor-common](!)
+type=aor
+max_contacts=3
+remove_existing=yes
+qualify_frequency=30
+
+[1001](endpoint-common)
+auth=1001
+aors=1001
+callerid="Demo caller 1001" <1001>
+[1001](auth-common)
+username=1001
+password=${SIP_1001_PASSWORD}
+[1001](aor-common)
+
+[1002](endpoint-common)
+auth=1002
+aors=1002
+callerid="Demo caller 1002" <1002>
+[1002](auth-common)
+username=1002
+password=${SIP_1002_PASSWORD}
+[1002](aor-common)
+
+[1003](endpoint-common)
+auth=1003
+aors=1003
+callerid="Browser phone 1003" <1003>
+context=rakshak-browser
+webrtc=yes
+dtls_auto_generate_cert=yes
+[1003](auth-common)
+username=1003
+password=${SIP_1003_PASSWORD}
+[1003](aor-common)
+
+[2001](endpoint-common)
+auth=2001
+aors=2001
+callerid="Responder 2001" <2001>
+[2001](auth-common)
+username=2001
+password=${SIP_2001_PASSWORD}
+[2001](aor-common)

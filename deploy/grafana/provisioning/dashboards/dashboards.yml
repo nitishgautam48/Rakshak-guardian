@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: rakshak
+    folder: Rakshak Guardian
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards

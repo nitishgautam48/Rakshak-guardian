@@ -1,0 +1,495 @@
+{
+ "_meta": {
+  "purpose": "Example sentences for meaning matching (backend/services/meaning.py) and scam-type tags (backend/services/scam_types.py). Add a sentence the assistant missed to the right list; no code change needed. Synthetic examples only.",
+  "status": "draft - extend from real (anonymised) misses"
+ },
+ "intents": {
+  "report_loss": [
+   "mere account se paise kat gaye",
+   "mere paise chale gaye kisi ne fraud kar diya",
+   "online job ke naam pe 5000 le liye",
+   "task karne ke bahane mujhse 20000 le liye",
+   "QR code scan kiya aur paise kat gaye",
+   "maine scammer ko 10000 bhej diye",
+   "investment app me mere 50000 doob gaye",
+   "lottery ke chakkar me 3000 de diye",
+   "kisi ne mujhe thag liya",
+   "मेरे खाते से पैसे कट गए",
+   "किसी ने मेरे साथ धोखा करके पैसे ले लिए",
+   "नौकरी के नाम पर मुझसे पैसे ले लिए",
+   "मैंने ठग को पैसे भेज दिए",
+   "मेरे पापा के खाते से पैसे निकल गए",
+   "I lost money to a scam",
+   "money was debited from my account without my permission",
+   "I was cheated of 15000 rupees",
+   "my mother transferred money to a fraudster",
+   "someone stole money from my bank account",
+   "I paid a fake seller and he blocked me"
+  ],
+  "at_risk:shared_otp": [
+   "maine OTP bata diya",
+   "galti se UPI PIN share kar diya",
+   "card ka CVV aur number de diya",
+   "password bata diya call pe",
+   "मैंने ओटीपी बता दिया",
+   "मैंने अपना पिन किसी को बता दिया",
+   "I shared my OTP with a caller",
+   "I gave my card details to someone on the phone"
+  ],
+  "at_risk:risk_link": [
+   "maine ek link pe click kar diya",
+   "message wala link khol diya aur details bhar di",
+   "galti se link dab gaya",
+   "मैंने एक लिंक पर क्लिक कर दिया",
+   "लिंक खोलकर जानकारी भर दी",
+   "I clicked a link in an SMS",
+   "I opened a link and entered my bank details"
+  ],
+  "at_risk:risk_remote": [
+   "unhone anydesk install karwaya",
+   "screen share karwa rahe the",
+   "ek app download karwaya aur sab dikh raha tha",
+   "उन्होंने एक ऐप डलवाया",
+   "स्क्रीन शेयर करवा रहे थे",
+   "they made me install AnyDesk",
+   "I installed an app the caller told me to"
+  ],
+  "at_risk:risk_hacked": [
+   "mera account hack ho gaya",
+   "whatsapp hack ho gaya koi aur chala raha hai",
+   "sim band ho gaya achanak",
+   "mere naam se koi paise maang raha hai",
+   "मेरा अकाउंट हैक हो गया",
+   "मेरा व्हाट्सऐप किसी और के पास है",
+   "my account got hacked",
+   "someone took over my WhatsApp",
+   "my SIM suddenly stopped working"
+  ],
+  "at_risk:risk_contact": [
+   "bank wala bankar call aaya OTP maang raha tha",
+   "police wale ne video call pe arrest ki dhamki di",
+   "courier me drugs ka bolkar paise maang rahe hain",
+   "KYC update ke naam pe call aaya",
+   "koi CBI officer bol raha hai digital arrest",
+   "lagta hai mere saath scam ho raha hai",
+   "बैंक के नाम से फ़ोन आया था ओटीपी माँग रहे थे",
+   "पुलिस बनकर किसी ने धमकाया",
+   "डिजिटल अरेस्ट की धमकी दी",
+   "someone called pretending to be from my bank",
+   "a fake police officer is threatening me on a video call",
+   "I think I am being scammed",
+   "they say my parcel has drugs and I must pay"
+  ],
+  "check_message": [
+   "ye message sahi hai kya",
+   "is SMS ko check karo",
+   "ye link safe hai kya",
+   "ek message aaya hai lottery jeetne ka",
+   "kya ye number fraud hai",
+   "क्या यह मैसेज सही है",
+   "यह लिंक असली है क्या",
+   "is this message real",
+   "can you check this link",
+   "I got an SMS saying my account will be blocked",
+   "is this number a scam"
+  ],
+  "status": [
+   "meri complaint ka kya hua",
+   "case ka status batao",
+   "mera case kahan tak pahuncha",
+   "मेरी शिकायत का क्या हुआ",
+   "केस की स्थिति बताइए",
+   "what is the status of my complaint",
+   "any update on my case"
+  ],
+  "human": [
+   "officer se baat karni hai",
+   "kisi insaan se baat karao",
+   "अधिकारी से बात करनी है",
+   "I want to talk to a real person",
+   "connect me to an officer"
+  ],
+  "help": [
+   "aap kya madad kar sakte ho",
+   "kya kya kar sakte ho",
+   "आप क्या मदद कर सकते हैं",
+   "what can you do",
+   "how does this work"
+  ],
+  "greet": [
+   "namaste",
+   "hello ji",
+   "नमस्ते",
+   "hello",
+   "good morning"
+  ],
+  "bye": [
+   "bas itna hi dhanyavaad",
+   "theek hai thank you",
+   "बस, धन्यवाद",
+   "that's all thank you",
+   "ok bye"
+  ]
+ },
+ "scam_types": {
+  "digital_arrest": {
+   "label": {
+    "en": "Digital arrest call",
+    "hi": "डिजिटल अरेस्ट / नकली पुलिस"
+   },
+   "keywords": [
+    "digital arrest",
+    "cbi",
+    "police",
+    "customs",
+    "narcotics",
+    "drugs",
+    "parcel",
+    "fedex",
+    "courier",
+    "court",
+    "warrant",
+    "ed officer",
+    "डिजिटल अरेस्ट",
+    "पुलिस",
+    "पार्सल"
+   ],
+   "ask": "How long were they kept on video call, accounts money was sent to, names / badge numbers used.",
+   "examples": [
+    "video call pe police ne arrest ki dhamki di",
+    "parcel me drugs bolkar paise mange",
+    "डिजिटल अरेस्ट करके पैसे लिए",
+    "fake CBI officer kept me on video call"
+   ]
+  },
+  "sextortion": {
+   "label": {
+    "en": "Sextortion / blackmail",
+    "hi": "ब्लैकमेल"
+   },
+   "keywords": [
+    "video call",
+    "nude",
+    "viral",
+    "blackmail",
+    "obscene",
+    "ब्लैकमेल",
+    "वीडियो वायरल"
+   ],
+   "ask": "Platform used, demand and payments made. Reassure: do not pay more.",
+   "examples": [
+    "video call record karke blackmail kar rahe",
+    "video viral karne ki dhamki deke paise mange",
+    "they are blackmailing me with a recorded video call"
+   ]
+  },
+  "investment": {
+   "label": {
+    "en": "Investment / trading scam",
+    "hi": "निवेश / ट्रेडिंग"
+   },
+   "keywords": [
+    "invest",
+    "trading",
+    "share market",
+    "stock",
+    "crypto",
+    "bitcoin",
+    "ipo",
+    "double",
+    "profit",
+    "returns",
+    "निवेश",
+    "ट्रेडिंग",
+    "शेयर",
+    "investment",
+    "investing",
+    "nivesh"
+   ],
+   "ask": "App or group name, total invested, any 'withdrawal fee' demanded.",
+   "examples": [
+    "trading app me paise lagaye nikal nahi rahe",
+    "paise double karne ka bola",
+    "शेयर मार्केट ग्रुप में पैसे लगाए",
+    "crypto investment returns never came"
+   ]
+  },
+  "job_task": {
+   "label": {
+    "en": "Online job / task scam",
+    "hi": "ऑनलाइन नौकरी / टास्क"
+   },
+   "keywords": [
+    "job",
+    "naukri",
+    "task",
+    "part time",
+    "part-time",
+    "work from home",
+    "like and earn",
+    "review",
+    "rating task",
+    "telegram task",
+    "नौकरी",
+    "टास्क",
+    "जॉब",
+    "like karne",
+    "youtube",
+    "registration fee",
+    "work from home"
+   ],
+   "ask": "Which app or Telegram group? Amounts paid per 'task' and the UPI IDs paid to.",
+   "examples": [
+    "online job ke naam pe paise liye",
+    "youtube like karne ka task tha phir paise maange",
+    "part time job ke liye registration fee di",
+    "नौकरी के नाम पर पैसे लिए",
+    "I was asked to pay to unlock task earnings"
+   ]
+  },
+  "loan_app": {
+   "label": {
+    "en": "Loan app / harassment",
+    "hi": "लोन ऐप"
+   },
+   "keywords": [
+    "loan",
+    "instant loan",
+    "loan app",
+    "emi",
+    "recovery",
+    "photo morph",
+    "लोन"
+   ],
+   "ask": "App name, amount received vs demanded, threats or morphed photos.",
+   "examples": [
+    "loan app wale photo viral karne ki dhamki de rahe",
+    "chhota loan liya ab double maang rahe",
+    "लोन ऐप वाले धमकी दे रहे हैं"
+   ]
+  },
+  "lottery_prize": {
+   "label": {
+    "en": "Lottery / prize / KBC",
+    "hi": "लॉटरी / इनाम"
+   },
+   "keywords": [
+    "lottery",
+    "kbc",
+    "prize",
+    "inaam",
+    "winner",
+    "jeet",
+    "gift",
+    "लॉटरी",
+    "इनाम",
+    "केबीसी"
+   ],
+   "ask": "Message or call claiming the prize, fees paid and to whom.",
+   "examples": [
+    "lottery jeetne ke liye tax bhara",
+    "KBC ka inaam bolkar paise liye",
+    "लॉटरी के नाम पर पैसे लिए"
+   ]
+  },
+  "upi_collect": {
+   "label": {
+    "en": "UPI collect request / QR code",
+    "hi": "QR कोड / पेमेंट रिक्वेस्ट"
+   },
+   "keywords": [
+    "qr",
+    "scan",
+    "collect request",
+    "request accept",
+    "pin dala",
+    "receive money",
+    "क्यूआर",
+    "स्कैन"
+   ],
+   "ask": "Who sent the QR or request, UPI ID shown, amount.",
+   "examples": [
+    "paise lene ke liye QR scan kiya aur kat gaye",
+    "request accept ki aur paise chale gaye",
+    "QR स्कैन किया और पैसे कट गए"
+   ]
+  },
+  "customer_care": {
+   "label": {
+    "en": "Fake customer care",
+    "hi": "नकली कस्टमर केयर"
+   },
+   "keywords": [
+    "customer care",
+    "helpline",
+    "google pe number",
+    "refund",
+    "complaint number",
+    "कस्टमर केयर"
+   ],
+   "ask": "Where the number was found, the app they asked to install, what was shared.",
+   "examples": [
+    "google se customer care number liya unhone paise kaat liye",
+    "refund ke liye call kiya aur paise gaye",
+    "नकली कस्टमर केयर ने पैसे काट लिए"
+   ]
+  },
+  "shopping_seller": {
+   "label": {
+    "en": "Online buying / selling",
+    "hi": "ऑनलाइन ख़रीद / बिक्री"
+   },
+   "keywords": [
+    "olx",
+    "quikr",
+    "marketplace",
+    "seller",
+    "buyer",
+    "army",
+    "advance",
+    "order",
+    "delivery",
+    "refund",
+    "सामान",
+    "ऑर्डर"
+   ],
+   "ask": "Listing / site, advance paid, seller's or buyer's number.",
+   "examples": [
+    "olx pe army wale ne advance mangwaya",
+    "online saman ka advance diya delivery nahi hui",
+    "fake seller took advance and blocked me"
+   ]
+  },
+  "relative_impersonation": {
+   "label": {
+    "en": "Friend / relative in trouble",
+    "hi": "दोस्त / रिश्तेदार बनकर"
+   },
+   "keywords": [
+    "beta",
+    "uncle",
+    "relative",
+    "dost",
+    "friend",
+    "rishtedar",
+    "hospital",
+    "accident",
+    "dp",
+    "रिश्तेदार",
+    "दोस्त",
+    "chacha",
+    "mama",
+    "bhatija",
+    "nephew",
+    "son",
+    "daughter",
+    "बेटा",
+    "चाचा"
+   ],
+   "ask": "Whose name / photo was used, number that asked, how it was confirmed.",
+   "examples": [
+    "dost ki DP lagakar paise mange",
+    "rishtedar banke emergency me paise mangwaye",
+    "someone pretending to be my son asked for money"
+   ]
+  },
+  "fake_kyc": {
+   "label": {
+    "en": "Fake KYC / bill-payment link",
+    "hi": "नकली KYC / बिल लिंक"
+   },
+   "keywords": [
+    "kyc",
+    "pan update",
+    "aadhaar update",
+    "bijli",
+    "electricity",
+    "bill",
+    "disconnect",
+    "reward points",
+    "केवाईसी",
+    "बिजली",
+    "बिल"
+   ],
+   "ask": "Message or link received, what was entered on the page, app installed.",
+   "examples": [
+    "bijli ka bill bakaya bolkar connection katne ki dhamki",
+    "बिजली बिल के नाम पर पैसे कटे",
+    "electricity will be disconnected tonight message",
+    "KYC update ka link aaya usme details bhar di",
+    "पैन अपडेट के लिंक पर जानकारी भरी"
+   ]
+  },
+  "impersonation": {
+   "label": {
+    "en": "Bank / police / company impersonation",
+    "hi": "बैंक / कंपनी बनकर धोखा"
+   },
+   "keywords": [
+    "bank wala",
+    "bank se",
+    "bank ke naam",
+    "manager",
+    "account block",
+    "card block",
+    "बैंक के नाम",
+    "बैंक वाला",
+    "खाता बंद"
+   ],
+   "ask": "Number that called, who they claimed to be, what was shared (OTP, PIN, card).",
+   "examples": [
+    "bank wala bankar card details le li",
+    "बैंक के नाम से फ़ोन आया",
+    "caller said my account would be blocked",
+    "manager bolkar OTP maanga"
+   ]
+  },
+  "phishing": {
+   "label": {
+    "en": "Phishing link",
+    "hi": "फ़िशिंग लिंक"
+   },
+   "keywords": [
+    "link",
+    "website",
+    "url",
+    "लिंक"
+   ],
+   "ask": "The link (do not open it), what was entered on the page.",
+   "examples": [
+    "link pe click karke details bhari aur paise kat gaye",
+    "लिंक खोलकर जानकारी भरी",
+    "I entered my bank login on a fake website"
+   ]
+  },
+  "card": {
+   "label": {
+    "en": "Card fraud",
+    "hi": "कार्ड फ़्रॉड"
+   },
+   "keywords": [
+    "card",
+    "cvv",
+    "debit card",
+    "credit card",
+    "atm",
+    "कार्ड"
+   ],
+   "ask": "Card type and last 4 digits, transactions not made by the victim.",
+   "examples": [
+    "card se bina bataye payment ho gaya",
+    "कार्ड से पैसे कट गए",
+    "unknown transactions on my credit card"
+   ]
+  },
+  "other": {
+   "label": {
+    "en": "Other payment fraud",
+    "hi": "अन्य धोखा"
+   },
+   "keywords": [],
+   "ask": "What happened, in the victim's words.",
+   "examples": []
+  }
+ }
+}

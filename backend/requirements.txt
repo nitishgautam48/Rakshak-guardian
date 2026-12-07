@@ -1,0 +1,47 @@
+# ---- Web framework ----
+fastapi==0.142.2
+uvicorn[standard]==0.54.0
+python-multipart==0.0.32
+pydantic==2.13.5
+pydantic-settings==2.15.0
+email-validator==2.3.0
+
+# ---- Database ----
+SQLAlchemy==2.1.1
+alembic==1.20.0
+psycopg[binary]==3.3.6
+
+# ---- Cache / queue ----
+redis==6.4.0
+celery[redis]==5.6.3
+
+# ---- Security ----
+PyJWT==2.15.1
+bcrypt==5.0.0
+slowapi==0.1.10
+nh3==0.3.7
+google-auth==2.59.1
+requests==2.34.2
+
+# ---- AI runtime (Ollama over HTTP) / RAG ----
+httpx==0.28.1
+websockets==17.4  # call control (step 5): Asterisk ARI events (decision D4: httpx + websockets, not ari-py)
+chromadb-client==1.5.9
+
+# ---- Link checker (reads Instagram / YouTube / X post text and subtitles; no login) ----
+yt-dlp==2026.8.19
+
+# ---- OCR ----
+pillow==12.3.0
+PyMuPDF==1.28.2
+pytesseract==0.3.13
+
+# ---- Monitoring ----
+prometheus-client==0.26.0
+
+# ---- Audio I/O (shared by voice extras) ----
+numpy==2.4.6
+soundfile==0.14.0
+
+# ---- Demo data (scripts/seed_demo.py) ----
+Faker==37.4.0

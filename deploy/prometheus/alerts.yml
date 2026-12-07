@@ -1,0 +1,79 @@
+groups:
+  - name: rakshak
+    rules:
+      - alert: RakshakApiDown
+        expr: up{job="rakshak-api"} == 0
+        for: 2m
+        labels: {severity: critical}
+        annotations:
+          summary: Rakshak Guardian API is not responding to Prometheus scrapes - callers hear the Asterisk fallback message
+
+      - alert: OllamaDown
+        expr: rakshak_dependency_up{dependency="ollama"} == 0
+        for: 2m
+        labels: {severity: critical}
+        annotations:
+          summary: Ollama is not answering - replies and cases continue on the rule engine only (failure drill 1)
+
+      - alert: RedisDown
+        expr: rakshak_dependency_up{dependency="redis"} == 0
+        for: 2m
+        labels: {severity: warning}
+        annotations:
+          summary: Redis is down - Celery jobs stop; messages are delivered inline and dialog state comes from Postgres
+
+      - alert: DatabaseDown
+        expr: rakshak_dependency_up{dependency="database"} == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: PostgreSQL is not answering - new requests cannot be saved
+
+      - alert: CallbacksOverdue
+        expr: rakshak_callbacks_overdue > 0
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: Victims are waiting for a call-back for more than 5 minutes - check the call-control app
+
+      - alert: OfflineCallsWaiting
+        expr: rakshak_voice_spool_pending > 0
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: Calls recorded while the backend was down are not being processed - check the worker / beat
+
+      - alert: HighErrorRate
+        expr: |
+          sum(rate(rakshak_http_requests_total{status=~"5.."}[5m]))
+            / clamp_min(sum(rate(rakshak_http_requests_total[5m])), 0.001) > 0.05
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: More than 5% of API requests are failing with 5xx
+
+      - alert: LLMFailing
+        expr: |
+          sum(rate(rakshak_llm_requests_total{outcome="error"}[10m]))
+            / clamp_min(sum(rate(rakshak_llm_requests_total[10m])), 0.001) > 0.2
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: Over 20% of Ollama calls fail - analysis is running on rules only
+
+      - alert: SlowAnalysis
+        expr: |
+          histogram_quantile(0.95, sum by (le) (rate(rakshak_http_request_duration_seconds_bucket{route=~"/analyze/.*|/scan/.*"}[10m]))) > 60
+        for: 15m
+        labels: {severity: warning}
+        annotations:
+          summary: p95 analysis latency above 60s - consider a GPU or smaller models
+
+      - alert: RagNotGrounding
+        expr: |
+          sum(rate(rakshak_rag_retrievals_total{outcome="hit"}[30m]))
+            / clamp_min(sum(rate(rakshak_rag_retrievals_total[30m])), 0.001) < 0.3
+        for: 30m
+        labels: {severity: info}
+        annotations:
+          summary: Most chat questions find no knowledge-base context - check ingestion

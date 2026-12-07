@@ -1,0 +1,27 @@
+__pycache__/
+*.pyc
+.env
+.venv/
+*.db
+.pytest_cache/
+.ruff_cache/
+uploads/
+backups/
+
+# Secrets: any env file except the template
+.env.*
+!.env.example
+
+# Local data and downloaded models (repo root only; backend/models/ is Python code)
+/data/
+/models/
+/deploy/asterisk/recordings/
+
+# Build and test output
+dist/
+build/
+node_modules/
+htmlcov/
+.coverage
+risk-report.json
+e2e-screenshots/

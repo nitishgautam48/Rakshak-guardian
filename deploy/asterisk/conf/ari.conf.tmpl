@@ -1,0 +1,10 @@
+; The Asterisk REST Interface, used by the Python call-control app (backend/callcontrol).
+[general]
+enabled=yes
+pretty=no
+allowed_origins=localhost
+
+[${ARI_USER}]
+type=user
+read_only=no
+password=${ARI_PASSWORD}

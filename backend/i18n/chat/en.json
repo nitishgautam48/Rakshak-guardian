@@ -1,0 +1,42 @@
+{
+  "_meta": {"language": "en", "purpose": "conversational SMS / chat replies (lists = variants, picked in turn so replies do not repeat word for word); other languages fall back to English, translated by the local LLM when it is on", "status": "draft - needs review"},
+  "chat_greet": [
+    "Namaste! I am the automated assistant of Rakshak Guardian, not a bank or the police. Did you lose money, or should I check a message for you? Just tell me in your own words.",
+    "Hello! This is Rakshak Guardian's automated assistant. Tell me what happened: has money been taken, or did you get a suspicious message?"
+  ],
+  "chat_help": "I can check a suspicious message or link (forward it here), take your complaint if money was taken (just tell me what happened), and give updates on your case. Emergency: call 1930.",
+  "chat_clarify": [
+    "Sorry, I did not follow. Did you lose money, or should I check a message for you?",
+    "I did not quite get that. Has money been taken from your account, or did you get a suspicious message?"
+  ],
+  "chat_check_ask": [
+    "Sure. Forward or paste the message, or just the link, here and I will check it.",
+    "Okay, send me the message or the link and I will tell you if it is safe."
+  ],
+  "chat_human": "A human responder checks every complaint before anything is filed. To talk to a person right now, call 1930. You can also call this number and ask for an officer.",
+  "chat_bye": [
+    "You are welcome. Stay safe, and never share your OTP or PIN. Emergency: call 1930.",
+    "Take care. If anything else looks suspicious, just send it here."
+  ],
+  "chat_resume": "Back to your complaint: {question}",
+  "chat_consent_again": "Shall I write down your complaint for a responder? Reply yes or no.",
+  "chat_answer": "{text}",
+  "chat_cant_answer": "Sorry, I cannot answer that one. I can check messages, take a fraud complaint or give case updates. For anything else, call 1930.",
+  "chat_stopped": "Okay, I have stopped. Nothing more will be sent. If money was taken, call 1930.",
+  "chat_faq_who": "I am Rakshak Guardian's automated assistant, a computer program, not the police or a bank. A human responder checks every complaint before anything is filed.",
+  "chat_faq_money_back": "I cannot promise the money will come back. Reporting fast gives the bank the best chance to freeze it before it moves, so do not wait: call 1930 too.",
+  "chat_faq_what_1930": "1930 is the government's National Cyber Crime Helpline. Call it for any money lost to online fraud. You can also report on cybercrime.gov.in.",
+  "chat_faq_block": "Call the customer care number on your card or in your bank's app and ask them to block your card or UPI. Never share your OTP or PIN on that call.",
+  "chat_faq_utr": "The UTR is the 12-digit transaction number in your bank's SMS for that payment, or in the payment details of your UPI app.",
+  "chat_faq_data": "Your OTP, PIN and card numbers are hidden before anything is saved. Your details go only to the responder handling your case, and only if you agree.",
+  "chat_faq_cost": "This service is free. Anyone who asks you to pay a fee to get your money back is a scammer.",
+  "chat_faq_next_steps": "If money was taken, tell me what happened and I will write your complaint for a responder. If you got a suspicious message, send it here and I will check it.",
+  "chat_faq_next_steps_report": "Once you confirm, a responder checks your complaint, files it and asks your bank to hold the money. You get an SMS at every step.",
+  "chat_faq_police": "You can also go to the nearest police station or cyber cell. But call 1930 first: it is the fastest way to stop the money.",
+  "chat_faq_shared_otp": "Call your bank now on the number on your card, block your card and UPI, then change your PIN. If money has already gone, tell me and I will take your complaint.",
+  "chat_faq_risk_link": "Do not type anything on that page. If you entered a card number, PIN or OTP there, call your bank now and block your card and UPI.",
+  "chat_faq_risk_remote": "Uninstall that app now (AnyDesk, screen share or any app they asked for) and switch the phone to airplane mode. Then call your bank from another phone to block your UPI and cards.",
+  "chat_faq_risk_hacked": "Call your bank to block the account and UPI, change your passwords from a safe phone, and check for payments you did not make.",
+  "chat_faq_risk_contact": "That is very likely a scam: banks, police and courts never ask for an OTP, PIN or money on a call. Do not call back or share anything.",
+  "chat_risk_money": "Has any money gone from your account? Reply YES and I will take your complaint, or NO."
+}
