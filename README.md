@@ -20,7 +20,7 @@ server.
 > accuracy work. The investor-education parts (lessons, quizzes, XP, habit tracker, educator role)
 > were removed.
 
-**Links:** demo video: _add link_ · pitch deck: _add link_ · Agent Card: _add link_
+
 
 ---
 
