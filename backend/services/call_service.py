@@ -35,7 +35,7 @@ from backend.ai.guardrails import is_advice_request
 from backend.ai.ollama_client import llm_time_limit
 from backend.models import CallMatch, ChannelRequest, Incident, User
 from backend.models.enums import IncidentStatus
-from backend.services import channel_service, dialog_service, extract, followup_service, spoken_link
+from backend.services import channel_service, dialog_service, extract, followup_service, situation, spoken_link
 from backend.services.dialog_service import Reply
 from backend.utils.logging import get_logger
 from backend.utils.phone import InvalidPhone, normalize_phone
@@ -75,6 +75,10 @@ VOICE_OF = {  # dialog replies (SMS templates) -> the spoken line for the same s
                                                    "next_steps", "next_steps_report", "police", "shared_otp",
                                                    "risk_link", "risk_remote", "risk_hacked", "risk_contact")},
     "chat_risk_money": "voice_risk_money",
+    # lines that follow the caller's situation (backend/services/situation.py)
+    **{f"chat_tip_{t}": f"voice_tip_{t}" for t in situation.TIPS},
+    **{f"chat_sit_{k}": f"voice_sit_{k}" for k in ("calm", "on_behalf", "golden", "late")},
+    **{f"chat_utr_later{a}": f"voice_utr_later{a}" for a in ("", "_phonepe", "_gpay", "_paytm")},
 }  # fmt: skip
 
 

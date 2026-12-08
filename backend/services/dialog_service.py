@@ -27,7 +27,7 @@ from sqlalchemy.orm import Session
 
 from backend.config import settings
 from backend.models import DialogSession, User
-from backend.services import extract, incident_service
+from backend.services import extract, incident_service, situation
 from backend.services.audit_service import record_audit_in
 from backend.utils.cache import get_redis
 from backend.utils.logging import get_logger
@@ -37,6 +37,7 @@ log = get_logger(__name__)
 MAX_QUESTIONS = 5
 STATE_TTL = 24 * 3600
 ORDER = ("amount", "fraud_time", "utr", "scammer")
+ORDER_CONTACT_FIRST = ("amount", "fraud_time", "scammer", "utr")  # a fake officer / customer care / QR code
 QUESTION = {"amount": "sms_q_amount", "fraud_time": "sms_q_time", "utr": "sms_q_utr", "scammer": "sms_q_scammer"}
 
 
@@ -94,9 +95,9 @@ def end(db: Session, phone: str, state: dict[str, Any] | None, status: str, chan
 
 
 # ------------------------------------------------------------------ helpers
-def _missing(known: dict[str, Any], skipped: list[str]) -> list[str]:
+def _missing(known: dict[str, Any], skipped: list[str], contact_first: bool = False) -> list[str]:
     out = []
-    for f in ORDER:
+    for f in ORDER_CONTACT_FIRST if contact_first else ORDER:
         have = (known.get("scammer_upi") or known.get("scammer_phone")) if f == "scammer" else known.get(f)
         if not have and f not in skipped:
             out.append(f)
@@ -203,7 +204,9 @@ def start(state: dict[str, Any] | None, *, language: str, consented: bool, maske
     """FRAUD received: urgent advice first, then the consent ask (or the first question)."""
     state = {"intent": "report_loss", "language": language, "known": {}, "skipped": [], "asked": 0, "retries": {},
              "texts": [masked], "pending": [masked], "session_id": (state or {}).get("session_id")}  # fmt: skip
-    replies = [Reply("sms_advice")]
+    extra = situation.lines(state, [masked], store=consented)  # a tip for their kind of scam, a calm line
+    replies = [Reply(k) for k in extra if k == "chat_sit_calm"] + [Reply("sms_advice")]
+    replies += [Reply(k) for k in extra if k != "chat_sit_calm"]
     if consented:
         state["stage"] = "collect"
         return state, replies
@@ -228,7 +231,24 @@ def _side(raw: str, state: dict[str, Any], spoken: bool) -> list[Reply] | None:
 
 def step(db: Session, user: User, state: dict[str, Any], raw: str, masked: str, caller: str, spoken: bool = False) -> list[Reply]:
     """One turn of the collect / confirm stages. Returns the replies to send. `spoken`: a call (answers
-    to side questions are worded for the ear)."""
+    to side questions are worded for the ear). The replies follow what the person said (situation.py):
+    a tip for their kind of scam, a calm line, "inside the golden hour", where their app shows the UTR."""
+    no_utr = state.get("stage") == "collect" and state.get("asking") == "utr" and bool(raw) and extract.wants_skip(raw)
+    if state.get("stage") == "collect":  # the scam type decides which question comes next
+        situation.remember(state, [*state.get("texts", []), *state.get("pending", []), masked])
+    replies = _step(db, user, state, raw, masked, caller, spoken)
+    learned = state.pop("learned", [])
+    if state.get("stage") not in ("collect", "confirm"):
+        return replies  # the case is created: its notification is the reply
+    texts = state.get("texts", [])
+    extra = [Reply(situation.utr_help(state, texts))] if no_utr else []
+    extra += [Reply(k) for k in situation.lines(state, texts, learned=learned)]
+    if extra and replies and "ack" in replies[0].values:  # "Got it: Rs 20,000, 10:31." comes first
+        extra[0].values["ack"] = replies[0].values.pop("ack")
+    return extra + replies
+
+
+def _step(db: Session, user: User, state: dict[str, Any], raw: str, masked: str, caller: str, spoken: bool) -> list[Reply]:
     language = state.get("language", "en")
     if masked:
         state.setdefault("texts", []).append(masked)
@@ -265,6 +285,7 @@ def step(db: Session, user: User, state: dict[str, Any], raw: str, masked: str, 
         source = _source(state)
     new = _merge(state, found, masked, source) if found else []
     learned += new
+    state["learned"] = learned
     retry = False
     if asking:
         answered = asking in new or (asking == "scammer" and {"scammer_upi", "scammer_phone"} & set(new))
@@ -276,7 +297,7 @@ def step(db: Session, user: User, state: dict[str, Any], raw: str, masked: str, 
                 state["skipped"].append(asking)  # asked twice: move on, the responder can follow up
             else:
                 retry = True
-    missing = _missing(state["known"], state["skipped"])
+    missing = _missing(state["known"], state["skipped"], situation.contact_first(state))
     if not missing or state.get("asked", 0) >= MAX_QUESTIONS:
         state["stage"], state["asking"] = "confirm", None
         return [Reply("sms_readback", {"summary": summary(state["known"], language)})]
@@ -292,6 +313,9 @@ def finish(db: Session, user: User, state: dict[str, Any]) -> list[Reply]:
     known = dict(state.get("known", {}))
     facts = {k: v for k, v in known.items() if k in incident_service.FACT_FIELDS and v not in (None, "")}
     facts["transcript"] = " | ".join(state.get("texts", []))[-3500:]
+    on_behalf = (state.get("situation") or {}).get("on_behalf")
+    if on_behalf:  # the responder should know the victim is not the person who reported it
+        facts["transcript"] = f'[Reported by a family member: "{on_behalf}"] ' + facts["transcript"][-3400:]
     sources = {k: v for k, v in state.get("sources", {}).items() if k in facts}
     conf = {k: v for k, v in state.get("conf", {}).items() if k in facts}
     user.language = state.get("language", user.language)

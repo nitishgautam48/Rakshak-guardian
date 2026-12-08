@@ -283,7 +283,8 @@ def rules(text: str) -> Meaning:
     words = len(t.split())
     if words <= 5 and STOP.search(t):
         return Meaning("stop")
-    if REPORT.search(t) and (FIRST_PERSON.search(t) or (words <= 12 and not LINKISH.search(t))):
+    paid = re.search(r"\b(?:i|we|maine|hamne) (?:have )?(?:paid|sent|transferred|lost|bhej|de diye|bhar)\w*\b.{0,20}?\d{3}", t)
+    if (REPORT.search(t) and (FIRST_PERSON.search(t) or (words <= 12 and not LINKISH.search(t)))) or paid:
         return Meaning("report_loss")  # a long or linked text in the third person is a forwarded message
     if HUMAN.search(t):
         return Meaning("human")

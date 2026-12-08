@@ -65,7 +65,7 @@ def test_fraud_keyword_guided_questions_create_a_case(client, notify_outbox):
     assert _case(phone) is None  # nothing extracted or stored before YES (D5)
     assert sms(client, phone, "YES")["replies"] == ["How much money was taken? Example: 20000"]
     assert sms(client, phone, "bees hazar")["replies"][0].startswith("Got it: Rs 20,000 (twenty thousand). When did it happen?")
-    assert sms(client, phone, "10 min pehle")["replies"][0].split(" IST. ")[-1].startswith("Send the 12-digit UTR")
+    assert sms(client, phone, "10 min pehle")["replies"][-1].startswith("Send the 12-digit UTR")
     assert sms(client, phone, "UTR 4123 4567 8901")["replies"][0] == (
         "Got it: UTR 412345678901. Where did the money go? Send the UPI ID or phone number. Don't know? Reply SKIP"
     )
@@ -115,7 +115,9 @@ def test_any_order_several_facts_in_one_message(client):
     phone = demo_number()
     sms(client, phone, "FRAUD")
     sms(client, phone, "haan")
-    readback = sms(client, phone, "20000 gaye 10 min pehle UTR 412345678901 to fraud.er@ybl")["replies"][0]
+    replies = sms(client, phone, "20000 gaye 10 min pehle UTR 412345678901 to fraud.er@ybl")["replies"]
+    assert "golden hour" in replies[0]  # 10 minutes ago
+    readback = replies[-1]
     assert readback.startswith("Please check:") and "UTR 412345678901" in readback
 
 

@@ -21,7 +21,12 @@ _OTP_WORDS = (
     r"ओटीपी|कोड|ஓடிபி|ওটিপি|ఓటీపీ|ಒಟಿಪಿ|ഒടിപി|ਓਟੀਪੀ|ଓଟିପି|ઓટીપી"
 )
 _NOT_MONEY = r"(?<!rs)(?<!rs\.)(?<!rs )(?<!rs\. )(?<!₹)(?<!₹ )(?<!inr)(?<!inr )"
-_OTP_AFTER = re.compile(rf"(?i)(?:{_OTP_WORDS})[^\d\n]{{0,25}}?{_NOT_MONEY}(?<!\d)(\d{{4,8}})(?!\d)")
+# ...and not an amount said with a loss word after it ("QR code scan kiya aur 15000 kat gaye")
+_LOSS_AFTER = (
+    r"(?!\s*(?:rs\b|rupe|rupay|/-|kat|kaat|cut|chale|chala|gaye|gaya|gye|debit|deduct|nikal|le liye|"
+    r"bhej|रुपय|रुपए|कट|गए|गया|निकल))"
+)
+_OTP_AFTER = re.compile(rf"(?i)(?:{_OTP_WORDS})[^\d\n]{{0,25}}?{_NOT_MONEY}(?<!\d)(\d{{4,8}})(?!\d){_LOSS_AFTER}")
 # "482913 is your OTP" / "482913 - OTP" (but not "card ending 1234. Do not share this OTP")
 _OTP_BEFORE = re.compile(rf"(?i)(?<!\d)(\d{{4,8}})(?!\d)(?=\s*(?:is|as|=|:|-|–)?\s*(?:your|the|aapka|आपका)?\s*(?:{_OTP_WORDS}))")
 _PIN = re.compile(r"(?i)\b(?:upi ?pin|m-?pin|atm pin|pin|पिन)\b[^\d\n]{0,15}?(?<!\d)(\d{4,6})(?!\d)")

@@ -108,23 +108,33 @@ def render_chat(reply: Reply, language: str) -> tuple[str, str]:
     return text, lang
 
 
-def render(reply: Reply, language: str) -> tuple[str, str]:
-    if reply.template_id.startswith("chat_"):
-        return render_chat(reply, language)
+def render_all(reply: Reply, language: str) -> list[str]:
+    """The SMS text(s) for one reply. "Got it: Rs 20,000 (twenty thousand), 05 Dec 19:31 IST." goes before
+    the line (§9); when both do not fit in one 2-part SMS (a Hindi tip is near the limit), it is sent as its
+    own SMS first, so it is never dropped."""
     values = dict(reply.values)
     ack = values.pop("ack", None)
+    text, lang = render(Reply(reply.template_id, values), language)
+    if not ack:
+        return [text]
+    facts = dialog_service.summary(ack, lang) if isinstance(ack, dict) else str(ack)
+    noted = i18n.t("sms_ack", lang, facts=facts)
+    with_ack = f"{noted} {text}"
+    length, limit = notification_service.sms_length(with_ack)
+    return [with_ack] if length <= limit else [noted, text]
+
+
+def render(reply: Reply, language: str) -> tuple[str, str]:
+    """One SMS text for a reply (an "ack" in it is added by render_all)."""
+    values = dict(reply.values)
+    values.pop("ack", None)
+    if reply.template_id.startswith("chat_"):
+        return render_chat(Reply(reply.template_id, values), language)
     if reply.template_id == "sms_retry":
         values["question"] = i18n.t(values.pop("question_key"), language)
     if reply.template_id == "sms_status":
         values["status"] = values.get("status", "")
-    text, lang = notification_service.render(reply.template_id, language, **values)
-    if ack:  # "Got it: Rs 20,000 (twenty thousand), 05 Dec 19:31 IST." before the next question (§9)
-        facts = dialog_service.summary(ack, lang) if isinstance(ack, dict) else str(ack)
-        with_ack = f"{i18n.t('sms_ack', lang, facts=facts)} {text}"
-        length, limit = notification_service.sms_length(with_ack)
-        if length <= limit:
-            return with_ack, lang
-    return text, lang
+    return notification_service.render(reply.template_id, language, **values)
 
 
 def _parts(text: str) -> tuple[str, int]:
@@ -148,14 +158,14 @@ def record_sms(
 def deliver(db: Session, phone: str, replies: list[Reply], language: str, request: ChannelRequest) -> list[str]:
     texts = []
     for reply in replies:
-        text, _ = render(reply, language)
-        texts.append(text)
-        if request.source == "chat_sim":
-            record_sms(db, phone, "out", text, reply.template_id, request.id)
-        else:  # a real SMS provider: sms_service sends it and logs it in the thread
-            from backend.services import sms_service
+        for text in render_all(reply, language):
+            texts.append(text)
+            if request.source == "chat_sim":
+                record_sms(db, phone, "out", text, reply.template_id, request.id)
+            else:  # a real SMS provider: sms_service sends it and logs it in the thread
+                from backend.services import sms_service
 
-            sms_service.send_sms(phone, text, reply.template_id)
+                sms_service.send_sms(phone, text, reply.template_id)
     db.commit()
     return texts
 

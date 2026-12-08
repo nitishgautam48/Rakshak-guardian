@@ -52,7 +52,8 @@ def test_at_risk_on_sms_gets_urgent_advice_then_a_report_if_money_went(client, n
     assert any("1930" in r for r in report)  # money went: the report starts (advice, then consent)
     other = demo_number()
     sms(client, other, "someone called pretending to be from my bank")
-    assert "OTP" in sms(client, other, "no")[0] or "suspicious" in sms(client, other, "no")[0]
+    bye = sms(client, other, "no")[0]  # no money went: a goodbye (its wording changes from turn to turn)
+    assert "OTP" in bye or "suspicious" in bye
 
 
 def test_at_risk_on_a_call(client):

@@ -161,6 +161,9 @@ def amount(text: str, bare_ok: bool = False) -> int | None:
         r"(\d{1,3}(?:,\d{2,3})+|\d{3,9})\s*(?:kat|kaat|cut|debit|deduct|chale|chala|gaye|gaya|gye|nikal|ud gaye|"
         r"le liye|le liya|le gaye|le gaya|le lie|thag liye|loot liye|doob gaye|dub gaye|ganwa diye|bhej diye|de diye|"
         r"कट|चले|चला|गए|गया|निकल|ले लिए|ले लिया|ठग लिए|डूब)",  # "20000 kat gaye", "7000 le liye": a number, then "taken"
+        r"(?:lost|paid|sent|transferred|gave|debited|deducted|took|stole|cheated (?:me )?(?:of|out of)|"
+        r"bheje|bhej diye|bhare|bhar diye|chuka diye)\s+(?:(?:rs\.?|inr|₹)\s*)?(\d{1,3}(?:,\d{2,3})+|\d{3,9})\b",
+        # "I paid 50000", "lost 20000 on PhonePe", "sent 15,000 to them": "taken" words, then a number
     ):
         for m in re.finditer(pattern, t_wo):
             base = _num(m.group(1))

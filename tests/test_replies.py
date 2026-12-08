@@ -59,8 +59,10 @@ def test_answers_are_acknowledged_before_the_next_question(client):
     consent = sms(client, phone, "FRAUD")[-1]
     assert consent.startswith("Don't panic, we will help.")
     sms(client, phone, "YES")
-    after_amount = sms(client, phone, "bees hazar gaye 10 min pehle")[0]
-    assert after_amount.startswith("Got it: Rs 20,000 (twenty thousand),") and "UTR" in after_amount
+    replies = sms(client, phone, "bees hazar gaye 10 min pehle")
+    after_amount = " ".join(replies)
+    assert after_amount.startswith("Got it: Rs 20,000 (twenty thousand),") and "golden hour" in after_amount
+    assert "UTR" in replies[-1]  # the next question comes last
     unclear = sms(client, phone, "I am not sure what you mean")[0]
     assert not unclear.startswith("Got it")  # nothing new understood: no acknowledgement
 

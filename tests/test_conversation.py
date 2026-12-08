@@ -105,7 +105,8 @@ def test_sms_report_without_keywords_with_a_side_question(client, notify_outbox)
     first = sms(client, phone, "mere account se 20000 kat gaye 10 min pehle")  # Hinglish -> Hindi replies
     assert "1930" in first[0] and "YES" in first[-1]  # advice first, then consent (D5)
     asked = sms(client, phone, "haan ji likh lijiye")
-    assert "₹20,000" in asked[0] and "UTR" in asked[0]  # what was said first is used once they agree
+    assert "₹20,000" in asked[0] and "UTR" in asked[-1]  # what was said first is used once they agree
+    assert "गोल्डन ऑवर" in " ".join(asked)  # 10 minutes ago: still inside the golden hour
     side = sms(client, phone, "paise wapas milenge kya?")
     assert side[0].startswith("पैसे वापस आने का वादा नहीं")
     assert side[1].startswith("शिकायत पर लौटते हैं:") and "UTR" in side[1]  # same question, not lost
@@ -127,7 +128,8 @@ def test_sms_greeting_check_status_human_and_bye(client):
     assert verdict[0].startswith("DANGER")
     assert sms(client, phone, "what happened to my complaint?")[0].startswith("No case found")
     assert "call 1930" in sms(client, phone, "I want to talk to an officer")[0]
-    assert "OTP" in sms(client, phone, "thank you")[0] or "suspicious" in sms(client, phone, "thanks")[0]
+    byes = sms(client, phone, "thank you")[0] + sms(client, phone, "thanks")[0]  # two wordings, in turn
+    assert "OTP" in byes and "suspicious" in byes
     assert "did not" in sms(client, phone, "asdf qwer")[0]  # "Sorry, I did not follow ..."
 
 
