@@ -16,6 +16,7 @@ import sys
 import time
 import urllib.request
 
+from playwright.sync_api import TimeoutError as PlaywrightTimeout
 from playwright.sync_api import sync_playwright
 
 BASE = os.environ.get("BASE_URL", "http://localhost:3000")
@@ -146,8 +147,20 @@ def main() -> int:
         print("PASS report-to-1930 sheet")
 
         pg.click("aside >> text=Elderly Protection")
-        pg.click("button:has-text('Add')")
-        pg.fill("input[placeholder='Name (e.g. Rahul Kulkarni)']", "Rahul Iyer")
+        # The "Add" button of the Trusted Family card (not the first button anywhere whose text contains "add"),
+        # clicked again if a slow first render swallowed the click (seen on CI runners).
+        name_box = "input[placeholder='Name (e.g. Rahul Kulkarni)']"
+        add_contact = pg.locator("div:has(> div:text-is('Trusted Family')) > button")
+        add_contact.wait_for(timeout=15000)
+        for _ in range(3):
+            if pg.is_visible(name_box):
+                break
+            add_contact.click()
+            try:
+                pg.wait_for_selector(name_box, timeout=5000)
+            except PlaywrightTimeout:
+                continue
+        pg.fill(name_box, "Rahul Iyer")
         pg.fill("input[placeholder='Relationship (e.g. Son)']", "Son")
         pg.fill("input[placeholder='Mobile number']", "9820144120")
         pg.click("text=Save contact")
